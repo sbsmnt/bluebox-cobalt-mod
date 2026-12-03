@@ -38,14 +38,16 @@ function screens(theme,views,name){const t=JSON.parse(fs.readFileSync(path.join(
   body+=`<rect x="${x}" y="0" width="${sw+2*b}" height="${sh+2*b}" rx="12" fill="#2a3440"/><svg x="${x+b}" y="${b}" width="${sw}" height="${sh}" viewBox="0 0 320 240" font-family="monospace" font-weight="700">${elements.blueboxScreen.innerHTML}</svg>`;});
  fs.writeFileSync(path.join(out,name+'.svg'),`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${sh+2*b}" viewBox="0 0 ${W} ${sh+2*b}">${body}</svg>`);}
 screens('synthwave',['mixer','eq','mainmenu'],'screens-synthwave');
-// hero banner
-{const r=screenRow('spectral',['mixer','track','fx1']),W=1200,sc=0.92,sw=r.W*sc,H=200+r.H*sc+48;
+// hero banner. The wordmark is "cobalt" set in F500 Ang-ular (NR74W's remake
+// of The Designers Republic's font), converted to outlines so no font is needed.
+const WORDMARK='M0 0V-640H768V-512H128V-128H768V0ZM960 -128H1472V-512H960ZM832 0V-640H1600V0ZM1792 -128H2308L1814 -512H1792ZM1664 0V-800H1792V-689L2432 -192V0ZM2620 -128H3136V-512H3114ZM2496 0V-192L2908 -512H2496V-640H3264V0ZM3328 0V-800H3456V-128H3584V0ZM3648 0V-800H3776V-640H4416V-512H3776V-128H4416V0Z',WM_W=4416,WM_S=0.12;
+{const r=screenRow('spectral',['mixer','track','fx1']),W=1200,sc=0.92,sw=r.W*sc,H=220+r.H*sc+48;
  const hero=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e141b"/><stop offset="1" stop-color="#1a1530"/></linearGradient>
 <linearGradient id="word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b93bb"/><stop offset="1" stop-color="#9455fa"/></linearGradient></defs>
 <rect width="${W}" height="${H}" rx="18" fill="url(#bg)"/>
-<text x="${W/2}" y="104" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="76" font-weight="800" letter-spacing="14" fill="url(#word)">COBALT</text>
-<text x="${W/2}" y="150" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="22" fill="#9fb0c3">Firmware mod for the 1010music bluebox desktop · v1.3</text>
-<g transform="translate(${(W-sw)/2},192) scale(${sc})">${r.body}</g></svg>`;
+<g transform="translate(${(W-WM_W*WM_S)/2},132) scale(${WM_S})"><path fill="url(#word)" d="${WORDMARK}"/></g>
+<text x="${W/2}" y="176" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="22" fill="#9fb0c3">Firmware mod for the 1010music bluebox desktop · v1.3</text>
+<g transform="translate(${(W-sw)/2},212) scale(${sc})">${r.body}</g></svg>`;
  fs.writeFileSync(path.join(out,'hero.svg'),hero);}
 console.log('README images written to',out);
