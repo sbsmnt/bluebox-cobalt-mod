@@ -17,7 +17,8 @@
   <a href="https://sbsmnt.github.io/bluebox-cobalt-mod/"><b>Open the patcher</b></a> ·
   <a href="MANUAL.md">User manual</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="#faq">FAQ</a>
+  <a href="#faq">FAQ</a> ·
+  <a href="#support">Support</a>
 </p>
 
 > [!NOTE]
@@ -132,6 +133,14 @@ Pull requests go to the `dev` branch and are tested on hardware before a
 release. [CONTRIBUTING.md](CONTRIBUTING.md) explains the branches, how to
 build from source with the Arm GNU Toolchain 13.2.Rel1, and how to run the
 emulator tests.
+
+## Support
+
+Cobalt is free and made in my spare time. If it's become part of your
+setup and you'd like to support its development, you can buy me a coffee
+on Ko-fi. Thank you!
+
+[![Support Cobalt on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/D5Y72BR72P)
 
 ## Credits
 
