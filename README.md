@@ -21,10 +21,6 @@
   <a href="#support">Support</a>
 </p>
 
-> [!NOTE]
-> This is the `dev` branch: v1.3 while it is tested on hardware. The current
-> release is [on `main`](https://github.com/sbsmnt/bluebox-cobalt-mod/tree/main).
-
 Cobalt is a free, unofficial firmware mod for the bluebox desktop. The
 patcher runs entirely in your browser: it takes your own copy of the
 official 1.5.2 firmware and writes a new `BLUEBOX.BIN`. Nothing is uploaded,
@@ -85,8 +81,7 @@ Thanks to [Milan Wulf](https://github.com/milanwulf) for the DJ EQ and
    download**.
 4. Install the new `BLUEBOX.BIN` with the usual SD-card procedure.
 5. Check the version: the start-up screen reads **1.5.2 Cobalt 1.3** in the
-   bottom-right corner, and the middle TOOLS field shows **Cblt 1.3**
-   (**Cblt 1.3d** on development builds).
+   bottom-right corner, and the middle TOOLS field shows **Cblt 1.3**.
 
 **Going back:** tick **Restore the original** on the same page and choose
 your Cobalt `BLUEBOX.BIN`. The page rebuilds the exact official 1.5.2 file.

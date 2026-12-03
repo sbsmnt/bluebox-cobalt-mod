@@ -1,75 +1,52 @@
 # Changelog
 
-## Unreleased
+## v1.3.0
 
-- **XY pad for the spectral sends:** on the XY screen, the FX1 pad is
-  labelled SPECTRAL in Stasis, Flux and Spiral, and moves the mode's own
-  controls: Stasis Tone (X) / Wandr (Y), Flux
-  Blur / Wandr, Spiral Shift / Cutoff. The other FX1 modes keep the stock
-  Cutoff / Width, and the REVERB pad is unchanged.
-
-- **Spiral level fix:** with Shift near the top and FEEDB close to full, the
-  repeats could jump in level and clip. The loop now has a soft limit (unity
-  to -3 dBFS, never over 0 dBFS) and a very small loss per repeat, so full
-  FEEDB fades slowly instead of building up.
-
-- **Boot screen:** the version in the bottom-right corner of the start-up
-  screen reads `1.5.2 Cobalt 1.3`, so you can see at power-on that Cobalt is
-  installed. TOOLS is unchanged.
-
-## 1.3.0-dev.3 (dev, 2026-11-26)
-
-- **Spectral FX1 sends:** FX1 → B → A opens a second page, Spectral, with
-  three new FX1 modes. **Stasis** is a spectral freeze (Snap or Chop on every
-  Time step from 1/64 to 1 bar, or a hand-held Freeze), with Fade, Wandr,
-  Tone and Level. **Flux** is a spectral blur (Blur 20 ms to 10 s; full Blur
-  holds the wash). **Spiral** is a frequency-shift delay: the SPEC
-  frequency shifter inside the delay loop, Shift ±2.5 kHz (default about
-  +77 Hz), SPRD, Drift and the stock filter. Tone on Stasis and Flux is
-  level-neutral, and a soft limit keeps their output under 0 dBFS. All
-  controls are saved in the project and can be MIDI-learned.
-
-## 1.3.0-dev.2 (dev, 2026-11-22)
-
-- **SAT insert type** in the DRV group (CLIP, SAT, FOLD, WRAP): the per-track
-  saturation from
-  [pull request #7](https://github.com/sbsmnt/bluebox-cobalt-mod/pull/7) by
-  [Alex Bonhomme](https://github.com/alexbonhomme). Drive is the saturation
-  drive (up to 36 dB, level-compensated), Tone reads CURVE and morphs the
-  Soft curve into an overdriven hard clip, Mix and Output as on the other
-  drives. Saved per track, MIDI-learnable and in scenes.
-
-## 1.3.0-dev.1 (dev, 2026-11-21)
-
-First development build of v1.3 on `dev`. TOOLS shows `Cblt 1.3d`. Includes
-the DJ EQ from
+Synth tracks, track inserts, spectral FX1 sends, a DJ EQ and an Out 2
+clock, for bluebox desktop firmware 1.5.2. TOOLS shows `Cblt 1.3`, and the
+start-up screen reads `1.5.2 Cobalt 1.3`. Includes the DJ EQ from
 [pull request #2](https://github.com/sbsmnt/bluebox-cobalt-mod/pull/2) by
-[Milan Wulf](https://github.com/milanwulf). User guide: README "New in v1.3"
-and the patcher page's "New in v1.3" section.
+[Milan Wulf](https://github.com/milanwulf) and the SAT saturation from
+[pull request #7](https://github.com/sbsmnt/bluebox-cobalt-mod/pull/7) by
+[Alex Bonhomme](https://github.com/alexbonhomme). The full guide is in the
+[manual](MANUAL.md).
 
-- **Synth tracks:** mono synth per track (VA from Mutable Instruments Plaits,
-  Cobalt Cluster), filter with Reso, volume and modulation envelopes, two
-  LFOs, Drone, Input None support, MIDI-learnable.
-- **Track inserts:** DRV (CLIP, FOLD, WRAP), FLTR (LP, BP, HP, DJ with RES
-  and ENV) and SPEC (SHFT, SPRD, RING frequency shifter; HARM, CHRD, BELL
-  resonator bank with chords). Inserts are saved per track and in scenes.
-  SPEC stops processing once a tail has decayed below −120 dB and the input
-  is silent.
-- **DJ EQ and filter** (PR 2): 4/3-band ISO or EQ curve, kills, LP/HP
-  filter, DJ view, presets, in scenes. 4 bands cost about 3 % CPU per stereo
-  track on hardware, a neutral track nothing.
-- **Synth Seed knob** reads SEED at rest and its number while turning.
-- **Out 2 clock:** Clk Out L / R (PROJ → B), 1–24 PPQ pulses on Out 2.
-- **MIDI Learn** for every Cobalt control: Cobalt's FX1 delay modes, Gazer,
-  master saturation and the Gate threshold now move with their CCs (the
-  value used to stay at 0). A mapped CC on an FX control shows its value
-  with units for three seconds, and the Gate status on TRACK no longer
-  blinks `--` while the threshold moves.
-- **User Settings** (Dim No Input, Track Knob 8, Hide DEFAULT) and the
-  `DEFAULT` new-project template.
-- **Bank Select fix:** a project load that finished between two UI passes
-  is no longer missed, so a second Bank Select straight after a load works
-  (before, it could wait for a 15 s timeout).
+- **Synth tracks:** a mono synth on any track, played from MIDI or by
+  Drone, with no input needed. Two engines (VA from Mutable Instruments
+  Plaits, and Cobalt's Cluster), a resonant filter, volume and modulation
+  envelopes and two LFOs. Every setting is saved with the track and can be
+  MIDI-learned.
+- **Track inserts:** an insert on every track in three groups: DRV (CLIP,
+  SAT, FOLD, WRAP), FLTR (LP, BP, HP, DJ, with RES and an envelope
+  follower) and SPEC (SHFT, SPRD, RING frequency shifter; HARM, CHRD, BELL
+  resonator bank with eight chords). Saved per track and captured by
+  scenes. A SPEC resonator stops using CPU once its tail has died away.
+- **Spectral FX1 sends:** FX1 → B → A opens a second page, Spectral.
+  **Stasis** is a spectral freeze (Snap or Chop on every Time step from
+  1/64 to 1 bar, or held by hand with Freeze). **Flux** is a spectral blur
+  (Blur 20 ms to 10 s; full Blur holds the wash). **Spiral** is a
+  frequency-shift delay whose repeats climb or fall in a barber-pole
+  spiral. On the XY screen the FX1 pad reads SPECTRAL and moves each mode's
+  own controls.
+- **DJ EQ and filter:** a 4- or 3-band DJ EQ (ISO or EQ curve) with kills
+  and a low-/high-pass filter on every track, with its own DJ view and
+  crossover presets modelled on known mixers. 4 bands cost about 3 % CPU
+  per track, and a track with everything centred costs nothing.
+- **Out 2 clock:** Clk Out L / R (PROJ → B) send 1–24 PPQ pulses on Out 2
+  left and right for modular gear.
+- **Scenes** now include each track's insert and DJ EQ settings.
+- **MIDI Learn** on every Cobalt control. Cobalt's FX1 delay modes, Gazer,
+  master saturation and the Gate threshold now move with their CCs (before,
+  the value stayed at 0), and a mapped CC on an FX control shows its value
+  with units for three seconds.
+- **User Settings** (TOOLS): Dim No Input, Track Knob 8 (Gate or OUT3) and
+  Hide DEFAULT. A project named `DEFAULT` becomes the template for
+  PROJ → New.
+- **Themes:** two new presets, Obscura and Spectral.
+- **Boot screen:** the start-up screen shows the Cobalt version.
+- **Fixes:** a second Bank Select straight after a project load no longer
+  waits for a 15 s timeout; the input picker header no longer shows a stale
+  name; the Cluster Seed knob shows its number while turning and by CC.
 
 ## v1.2.0
 

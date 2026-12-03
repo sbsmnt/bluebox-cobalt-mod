@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bluebox Cobalt mod (dev)</title><meta name="description" content="Patch the Bluebox desktop 1.5.2 firmware with the Cobalt mod and a custom colour theme, locally in your browser."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%274%27 fill=%27%230047ab%27/%3E%3C/svg%3E">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bluebox Cobalt mod</title><meta name="description" content="Patch the Bluebox desktop 1.5.2 firmware with the Cobalt mod and a custom colour theme, locally in your browser."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%274%27 fill=%27%230047ab%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#0e141b;--panel:#16202b;--panel2:#1c2835;--line:#2b3a4a;--ink:#e9eef4;--mute:#9fb0c3;--brand:#9455fa;--ok:#4fd18b;--warn:#f0b24a;--err:#ff8a8a;--body1:#4b93bb;--body2:#2f6d93}
 *{box-sizing:border-box}html{background:var(--bg)}body{background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:1500px;margin:0 auto;padding:28px 20px 60px}
@@ -66,9 +66,9 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;background:var(--panel2);border:1
 @media(max-width:980px){.studio{grid-template-columns:1fr}.guide{grid-template-columns:1fr}.guide .screen{position:static;max-width:420px}.controls{position:static;max-height:none;overflow:visible}}
 @media(max-width:560px){body{padding:16px 12px 40px}section{padding:16px}.screen{border-width:4px}.swatch-row{grid-template-columns:34px 1fr 78px;gap:8px;padding:6px 4px}}
 </style>
-<header><h1>Bluebox Cobalt mod <span class="chip">dev</span></h1><p class="lede">Unofficial effects &amp; theme mod for bluebox desktop firmware 1.5.2 · v__VERSION__</p>
+<header><h1>Bluebox Cobalt mod</h1><p class="lede">Unofficial effects &amp; theme mod for bluebox desktop firmware 1.5.2 · v__VERSION__</p>
 <div class="chips"><span class="chip">Runs locally · no network</span><span class="chip">Original firmware never leaves your device</span><a class="chip jump" href="#features">New in v1.3 ›</a><a class="chip jump" href="#guide">Scenes and MIDI guide ›</a></div>
-<p class="notice">Development build from the <code>dev</code> branch: the next Cobalt version while it is tested on hardware. It adds synth tracks, track inserts (DRV, FLTR, SPEC), spectral FX1 sends (Stasis, Flux, Spiral), the DJ EQ and filter, an analog clock on Out 2 and User Settings to Cobalt v1.2. TOOLS shows <b>Cblt 1.3d</b>. Keep your working firmware and back up your projects. For the current release use v1.2.0.</p></header>
+<p class="notice">Use the original official desktop 1.5.2 firmware. Keep your working firmware and a project backup.</p></header>
 <section><h2><span class="step">1</span>Firmware</h2><div class="drop" id="dropzone" role="button" tabindex="0" aria-label="Choose the original BLUEBOX.BIN"><strong>Drop BLUEBOX.BIN here</strong><span class="muted">or click to browse</span><span id="fileName"></span></div><input id="file" type="file" accept=".bin,.BIN" hidden aria-label="Original firmware"><label style="display:block;margin-top:12px"><input id="restore" type="checkbox"> Restore the original from a Cobalt __VERSION__ firmware file</label><small>Restore detects this version’s theme colours automatically.</small></section>
 <section><h2><span class="step">2</span>Theme</h2>
 <div class="studio"><div class="controls">
@@ -87,7 +87,7 @@ __THEME_FIELDS_HTML__
 <div class="under"><span id="screenName">MIXER · Vol</span><span class="legend"><span><i style="background:#00c850"></i>CPU meter: fixed mod colours</span><span><i style="background:#0b0b0b;border:1px solid #555"></i>Header strip, wells and dividers: fixed</span></span></div>
 <details class="contrast"><summary>Contrast check</summary><small id="contrast"></small></details><p class="muted" style="font-size:12px">An approximate 320 × 240 recreation of the device screens. Fonts, spacing and LCD response differ slightly on the device.</p></div></div></section>
 <section><h2><span class="step">3</span>Generate</h2><p class="muted">Generate a new BLUEBOX.BIN and install it with your usual SD-card procedure. Choosing another theme needs no code compilation.</p><button id="go" disabled>Verify and prepare download</button><pre id="status" aria-live="polite"></pre><a id="download" hidden>Download BLUEBOX.BIN</a><p><small>Unofficial firmware · Cobalt v__VERSION__. See the README for installation steps.</small></p></section>
-<section id="features"><h2>New in v1.3</h2><p class="muted">What the features in this development build do on the device. Every setting below is saved in the project.</p><div class="tabs" id="featTabs" role="group" aria-label="Feature"></div><div id="featBody"></div></section>
+<section id="features"><h2>New in v1.3</h2><p class="muted">What the new features do on the device. Every setting below is saved in the project.</p><div class="tabs" id="featTabs" role="group" aria-label="Feature"></div><div id="featBody"></div></section>
 <section id="guide"><h2>Using scenes and MIDI</h2><p class="muted">What the new v1.1 features do on the device, step by step. The screens use your theme.</p><div class="tabs" id="guideTabs" role="group" aria-label="Guide topic"></div><div class="guide"><div id="guideBody"></div><div class="screen"><svg id="guideScreen" viewBox="0 0 320 240" role="img" aria-label="Bluebox screen for this topic"></svg></div></div></section>
 <script>
 'use strict';const manifest=__MANIFEST_JSON__;
@@ -209,7 +209,7 @@ const DRAW={
   row(148,30,[1,['A',49],...[...'SDFGHJK'].map(c=>[c,31.8]),['L',46.4]]);
   row(179,29,[1,['^',33],...[...'ZXCVBNM'].map(c=>[c,31.8]),['<-',62.4]]);
   P.rect(5,210,22,29,WELL);button(P,28,210,76,29,'123','button_idle',14);P.rect(105,210,20,29,WELL);button(P,126,210,75,29,'space','button_idle',13);P.rect(202,210,116,29,WELL);},
- tools(P){base(P);[['57GB',0,52],['Cblt 1.3d',53,52],['1.5.2',107,52]].forEach(([l,x,w])=>button(P,x*2,22,w*2-2,32,l,'button_idle',13));
+ tools(P){base(P);[['57GB',0,52],['Cblt 1.3',53,52],['1.5.2',107,52]].forEach(([l,x,w])=>button(P,x*2,22,w*2-2,32,l,'button_idle',13));
   listRows(P,['Brightness: 2.0%','Bright Fine: 0.0%','MIDIStopRcv: OFF'],0,{y:58,h:24,selText:30});
   ['Tuner','Scope','DiskMode'].forEach((l,i)=>button(P,i*107,206,106,33,l,'button_idle',13));},
  tuner(P){tunerPage(P,'in');},tunernear(P){tunerPage(P,'near');},tunerfar(P){tunerPage(P,'far');},
