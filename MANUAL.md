@@ -471,7 +471,7 @@ Clock In and Clock Out). Each is Off or **1, 2, 4, 8, 12 or 24 PPQ**.
 - A channel that is Off keeps Out 2's audio.
 - Pulses follow the bluebox tempo and run only while the transport plays,
   including when the bluebox follows external MIDI clock.
-- Out 2's level knob sets the pulse height.
+- The OUT2 level on MAIN sets the pulse height (see below).
 
 Two channels give two clocks at different rates, for example 4 PPQ for a
 module's clock input and 1 PPQ for another.
@@ -486,8 +486,14 @@ module's clock input and 1 PPQ for another.
 **Saving.** The rates are saved with the project. Projects from before v1.3
 start with both Off, so no project loses its Out 2 audio.
 
-**Tested gear.** Tested with an O_C and an Endorphin.es Ghost. Out 2 is a
-line output, so check that your module accepts its pulse level.
+**Pulse level.** At full level the pulses can be too hot for some gear: a
+Korg SQ-1, for example, jumped and skipped steps until the level came down.
+The pulses go through the OUT2 level, so if a device misbehaves, turn the
+**OUT2** fader down on **MAIN** before you reach for an attenuator.
+
+**Tested gear.** Tested with an O_C, an Endorphin.es Ghost, a Korg SQ-1 (with
+OUT2 turned down) and a Korg Volca Modular. Out 2 is a line output, so check
+that your module accepts its pulse level.
 
 ## Overdub recording fix
 

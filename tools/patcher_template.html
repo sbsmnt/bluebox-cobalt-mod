@@ -431,7 +431,7 @@ const FEATURES=[
   <div class="gcalc"><label>Clk Out L ${fseg('l',PPQ,FS.l)}</label><label>Clk Out R ${fseg('r',PPQ,FS.r)}</label></div>
   ${fseg('mono',['OUT2 Mode Mono','Stereo'],FS.mono)} ${fseg('play',['Stopped','Playing'],FS.play)}
   <div>${clockTimeline()}</div><div>${clockRouting()}</div>
-  <p class="muted">Pulses run only while the transport plays; Out 2’s level sets their height. A channel that is Off keeps its audio, and older projects start with both Off. Tested with O_C and Endorphin.es Ghost; check your module accepts a line-level pulse (4 PPQ is a common clock input).</p>`],
+  <p class="muted">Pulses run only while the transport plays; The OUT2 fader on MAIN sets their height: if a device skips or double-triggers (a Korg SQ-1 did at full level), turn it down before reaching for an attenuator. A channel that is Off keeps its audio, and older projects start with both Off. Tested with O_C and Endorphin.es Ghost; check your module accepts a line-level pulse (4 PPQ is a common clock input).</p>`],
  ['user','User Settings',()=>`<p>TOOLS › tap <b>User Settings</b> (or select it and press ${kbd('B')}). ${kbd('B')} goes back.</p>
   ${FT([['Dim No Input','On (default): tracks with no input are greyed on the track headers. Off: no greying'],['Track Knob 8','Gate (default) or OUT3 for TRACK’s eighth knob, in OUT2 Mode Mono; A reaches the other one on a third TRACK page'],['Hide DEFAULT','On: the template project is left out of the PROJ list']])}
   <p class="gsub">New-project template</p><p>Save a project named <code>DEFAULT</code> with the routing, effects and settings you always start from. PROJ › File › New then starts from it.</p>${tplFlow()}`]];
