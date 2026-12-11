@@ -28,6 +28,13 @@ If a pull request was opened against `main`, its base will be changed to
 - Say what you tested on hardware, and with which firmware.
 - Never commit firmware images (`BLUEBOX.BIN`, patched or original).
 
+## Licence of contributions
+
+Cobalt is licensed under the [GNU GPL v3.0](LICENSE). By opening a pull
+request you agree that your contribution is released under the same licence,
+and confirm that you have the right to release it. If it includes or adapts
+someone else's code, name the source and its licence in the pull request.
+
 ## Building from source
 
 Requirements: Arm GNU Toolchain **13.2.Rel1** (other GCC versions produce

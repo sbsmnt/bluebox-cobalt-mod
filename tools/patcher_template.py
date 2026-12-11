@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Unofficial desktop 1.5.2 effects and theme patcher. Read README.md before use.
 No third-party Python packages required. The stock input is never overwritten.
+
+Copyright (C) 2026 sbsmnt and the Cobalt contributors. Licensed under the GNU
+General Public License v3.0, without any warranty. Source, licence and credits:
+https://github.com/sbsmnt/bluebox-cobalt-mod
 """
 import argparse,base64,hashlib,json,os,pathlib,re,sys
 MANIFEST=json.loads(__MANIFEST_JSON__)

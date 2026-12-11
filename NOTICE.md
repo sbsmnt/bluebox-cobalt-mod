@@ -8,6 +8,27 @@ here. The patchers only work on a copy of the original firmware that you
 supply, and they verify it before writing anything. No licence over 1010music
 firmware is granted or implied.
 
+## Licence
+
+Copyright (C) 2026 sbsmnt and the Cobalt contributors.
+
+Cobalt is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License, version 3, as published by the Free
+Software Foundation. It is distributed without any warranty; without even the
+implied warranty of merchantability or fitness for a particular purpose. The
+full text is in [LICENSE](LICENSE).
+
+The licence covers Cobalt's own code and the code adapted from BlueLex. It
+does not cover:
+
+- 1010music's firmware, including the short original byte sequences the
+  patchers hold so that they can check and restore your file;
+- the Mutable Instruments sources in `vendor/mutable/`, which stay under
+  their own MIT licence.
+
+A patched `BLUEBOX.BIN` contains 1010music's firmware, so don't share it.
+Share the patcher instead.
+
 ## Attribution
 
 Parts of Cobalt were adapted from **BlueLex**, the modded firmware for the
@@ -24,8 +45,9 @@ independently:
 - delay pitch and the delay send to reverb, including the FX-panel placement
   and native list construction.
 
-The BlueLex repository does not include a licence file. Cobalt keeps this
-attribution and does not claim a new licence over upstream code.
+That code was the starting point for Cobalt, which has modified it for the
+desktop since October 2026; the [changelog](CHANGELOG.md) lists the changes by
+version. BlueLex is licensed under the GNU General Public License v3.0.
 
 Cobalt's own work includes the compressor gain-reduction meters, the FX1
 delay modes (Delay, Granular, Tape, Ducked, Reverse), the FX2 Gazer reverb,

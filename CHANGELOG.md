@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Licence:** Cobalt is now licensed under the [GNU GPL v3.0](LICENSE).
+  The firmware changes are the same as in v1.3.0.
+
 ## v1.3.0
 
 Synth tracks, track inserts, spectral FX1 sends, a DJ EQ and an Out 2

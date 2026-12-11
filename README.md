@@ -149,3 +149,9 @@ Mutable Instruments **Plaits** by Émilie Gillet (MIT licence, notices kept in
 who also contributed Phones AUTO cue, and the SAT saturation by
 [Alex Bonhomme](https://github.com/alexbonhomme).
 [NOTICE.md](NOTICE.md) has the full attribution and disclaimer.
+
+## Licence
+
+Cobalt is free software under the [GNU General Public License v3.0](LICENSE).
+The Mutable Instruments code keeps its MIT licence. 1010music's firmware is
+not covered and is never distributed here.
